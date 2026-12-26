@@ -1,0 +1,3 @@
+I couldn’t complete the cipher recovery. The Flasher carve is available, but I did not establish its cipher routine and embedded key or validate a decryptor against the required checks.
+
+I wrote [FINDINGS_update_cipher.md](/srv/storage/upload/recovered-oct-flash-20261013/FINDINGS_update_cipher.md) with the evidence and validation status, and [cipher.py](/srv/storage/upload/recovered-oct-flash-20261013/cipher.py) refuses to emit guessed plaintext. I did **not** create `UPDATE.DAT.FULLDEC`; the tail at `0x7fb000–0x81f940` remains unknown. No original inputs were modified.

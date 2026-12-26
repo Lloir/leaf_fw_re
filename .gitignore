@@ -1,0 +1,19 @@
+# Proprietary firmware / dumps — NEVER commit (not ours to distribute; also too large)
+*.img
+*.bin
+*.dat
+*.DAT
+*.key
+*.elf
+*.mod
+*.nb0
+*.tar
+UPDATE.BAK
+# build / cache
+__pycache__/
+*.pyc
+/tool/go/**/*.test
+gocache/
+# OS cruft
+.DS_Store
+._*
