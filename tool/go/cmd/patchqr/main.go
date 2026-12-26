@@ -16,7 +16,7 @@ func main(){
   at:=seg2+sector; romPlain:=0
   s1:=0x200; c1:=int(binary.LittleEndian.Uint32(mod[s1+4:])); s1plain:=0
   for k:=0;k<c1;k++{ s1plain+=int(binary.LittleEndian.Uint32(mod[s1+0x20+k*0x20+4:])) }
-  entryROM:=0x2e91130
+  entryROM:=0x2e86a8c  // overlay renderer FUN_00023a8c (leave CRT entry 0x2e91130 intact)
   done:=false
   for k:=0;k<cnt;k++{
     eo:=seg2+0x20+k*0x20
@@ -27,12 +27,15 @@ func main(){
       off:=entryROM-cr
       var dec []byte; var e error
       if packed>=plain{ dec=append([]byte{},mod[at:at+plain]...) } else { dec,e=lz4hc.Uncompress(mod[at:at+packed],plain); if e!=nil{panic(e)} }
-      if !bytes.Equal(dec[off:off+8],[]byte{0x0d,0xc0,0xa0,0xe1,0xf0,0x58,0x2d,0xe9}){ fmt.Println("unexpected entry bytes:",dec[off:off+8]); os.Exit(1) }
+      if bytes.Equal(dec[off:off+8],[]byte{0x00,0x00,0xa0,0xe3,0x1e,0xff,0x2f,0xe1}){
+        fmt.Println("qr.exe already patched (mov r0,#0; bx lr) - input is already disabled; writing unchanged")
+        if e:=os.WriteFile(os.Args[2],mod,0644); e!=nil{panic(e)}; return }
+      if !bytes.Equal(dec[off:off+8],[]byte{0x0d,0xc0,0xa0,0xe1,0x0f,0x00,0x2d,0xe9}){ fmt.Println("unexpected entry bytes:",dec[off:off+8]); os.Exit(1) }
       copy(dec[off:],[]byte{0x00,0x00,0xa0,0xe3,0x1e,0xff,0x2f,0xe1}) // mov r0,#0 ; bx lr
       np:=lz4hc.Compress(dec)
       back,e2:=lz4hc.Uncompress(np,plain); if e2!=nil||!bytes.Equal(back,dec){ fmt.Println("roundtrip fail"); os.Exit(1) }
       if len(np)>room{ fmt.Println("over room"); os.Exit(1) }
-      fmt.Printf("qr.exe chunk%d: %d->%d bytes (room %d)\n",k,packed,len(np),room)
+      fmt.Printf("qr.exe overlay chunk%d: %d->%d bytes (room %d)\n",k,packed,len(np),room)
       for j:=0;j<room;j++{ mod[at+j]=0 }
       copy(mod[at:],np)
       binary.LittleEndian.PutUint32(mod[eo+8:],uint32(len(np)))
