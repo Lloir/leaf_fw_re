@@ -54,6 +54,7 @@ tool/            The headline tool: decrypt → patch qr.exe → re-encrypt → 
   go/                Go source: LZX + MTCP/LZ4HC + checksum logic + cmds
 cipher/          Update-cipher reverse engineering (brief, findings, solve scripts, reference codec)
 docs/            Write-ups: CIPHER_DECOMPILED, commondll primitives, stock-vs-RU CarPlay analysis, reports
+                 RU_FLASH_WORK.md: rebuilding the deleted RU flash work files from your own image
 research/        Raw analysis scripts (commondll RE, ROM/TOC probes) + ARM disassembly & decompile notes
 runbook/         Reproduction runbook + the WinCE LZX ROM decompressor (Go)
 linux-port-wip/  Early notes toward booting Linux on the unit (separate experiment)
