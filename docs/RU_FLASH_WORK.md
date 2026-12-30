@@ -53,7 +53,7 @@ qemu-system-arm -M clarion-qy8,board=ze0,dipsw=1,du-dotclk=33333333 -accel tcg,t
 ```
 
 **The card is written to as well.** In the used card, two sectors of `UPDATE.DAT` (file offset
-`0x182fdc00`, card sectors 800766 and 800767) no longer matched the original. They began with `MPUP`,
+`0x182fdc00`, card sectors 800774 and 800775) no longer matched the original. They began with `MPUP`,
 which looks like an updater progress marker. Add `snapshot=on` or start from a fresh card if you need a
 clean bundle.
 
